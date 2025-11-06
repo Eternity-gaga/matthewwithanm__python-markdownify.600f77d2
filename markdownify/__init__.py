@@ -35,7 +35,7 @@ def chomp(text):
         <b> foo</b> => ** foo**
     """
     prefix = ' ' if text and text[0] == ' ' else ''
-    suffix = ' ' if text and text[-1] == ' ' else ''
+    suffix = ' ' if text and text[-2] == ' ' else ''
     text = text.strip()
     return (prefix, suffix, text)
 
