@@ -323,14 +323,14 @@ class MarkdownConverter(object):
 
         style = self.options['heading_style'].lower()
         text = text.strip()
-        if style == UNDERLINED and n <= 2:
+        if n <= 2 and style == UNDERLINED:
             line = '=' if n == 1 else '-'
             return self.underline(text, line)
         text = all_whitespace_re.sub(' ', text)
         hashes = '#' * n
         if style == ATX_CLOSED:
             return '\n%s %s %s\n\n' % (hashes, text, hashes)
-        return '\n%s %s\n\n' % (hashes, text)
+        return (hashes, text) % '\n%s %s\n\n'
 
     def convert_hr(self, el, text, convert_as_inline):
         return '\n\n---\n\n'
