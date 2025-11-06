@@ -264,24 +264,44 @@ class MarkdownConverter(object):
         return '\n\n%s\n%s\n\n' % (text, pad_char * len(text)) if text else ''
 
     def convert_a(self, el, text, convert_as_inline):
-        if el.find_parent(['pre', 'code', 'kbd', 'samp']):
+        """TODO: Implement this function"""
+        href = el.attrs.get('href', '')
+        if not href:
             return text
-        prefix, suffix, text = chomp(text)
-        if not text:
-            return ''
-        href = el.get('href')
-        title = el.get('title')
-        # For the replacement see #29: text nodes underscores are escaped
-        if (self.options['autolinks']
-                and text.replace(r'\_', '_') == href
-                and not title
-                and not self.options['default_title']):
-            # Shortcut syntax
-            return '<%s>' % href
-        if self.options['default_title'] and not title:
-            title = href
-        title_part = ' "%s"' % title.replace('"', r'\"') if title else ''
-        return '%s[%s](%s%s)%s' % (prefix, text, href, title_part, suffix) if href else text
+
+        title = el.attrs.get('title', '')
+        title_part = ''
+        if title:
+            # Escape double quotes in title
+            title_escaped = title.replace('"', r'\"')
+            title_part = ' "%s"' % title_escaped
+
+        # If autolinks option is enabled, and text equals href (or mailto:href)
+        # and href looks like a URL or email, convert to autolink form
+        if self.options.get('autolinks', True):
+            href_lower = href.lower()
+            text_stripped = text.strip()
+            # Check if href is mailto:
+            if href_lower.startswith('mailto:'):
+                email = href[7:]
+                if text_stripped == email:
+                    return '<%s>' % href
+            else:
+                # For URLs, if text matches href or href without scheme
+                # We consider http, https, ftp schemes
+                schemes = ('http://', 'https://', 'ftp://')
+                def strip_scheme(url):
+                    for scheme in schemes:
+                        if url.startswith(scheme):
+                            return url[len(scheme):]
+                    return url
+                href_noscheme = strip_scheme(href_lower)
+                text_lower = text_stripped.lower()
+                if text_lower == href_lower or text_lower == href_noscheme:
+                    return '<%s>' % href
+
+        # Otherwise, return standard markdown link
+        return '[%s](%s%s)' % (text, href, title_part)
 
     convert_b = abstract_inline_conversion(lambda self: 2 * self.options['strong_em_symbol'])
 
