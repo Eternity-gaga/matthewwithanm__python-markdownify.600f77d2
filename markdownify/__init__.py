@@ -442,7 +442,17 @@ class MarkdownConverter(object):
     convert_sup = abstract_inline_conversion(lambda self: self.options['sup_symbol'])
 
     def convert_table(self, el, text, convert_as_inline):
-        return '\n\n' + text + '\n'
+        if convert_as_inline:
+            # Tables are block elements; inline conversion is not meaningful.
+            return text
+
+        rows = []
+        # Find all tr elements inside the table, including those in thead, tbody, tfoot
+        for tr in el.find_all('tr'):
+            row_text = self.process_tag(tr, convert_as_inline=False)
+            rows.append(row_text.rstrip('\n'))
+
+        return '\n'.join(rows) + '\n'
 
     def convert_caption(self, el, text, convert_as_inline):
         return text + '\n\n'
