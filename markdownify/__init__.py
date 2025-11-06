@@ -257,7 +257,13 @@ class MarkdownConverter(object):
         return text
 
     def indent(self, text, columns):
-        return line_beginning_re.sub(' ' * columns, text) if text else ''
+        """Indent each line of the text by the given number of columns (spaces)."""
+        if not text:
+            return ''
+        indent_str = ' ' * columns
+        lines = text.split('\n')
+        indented_lines = [indent_str + line if line else line for line in lines]
+        return '\n'.join(indented_lines)
 
     def underline(self, text, pad_char):
         text = (text or '').rstrip()
