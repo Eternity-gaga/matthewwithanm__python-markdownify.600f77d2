@@ -178,32 +178,17 @@ class MarkdownConverter(object):
         return text
 
     def process_text(self, el):
-        text = six.text_type(el) or ''
-
-        # normalize whitespace if we're not inside a preformatted element
-        if not el.find_parent('pre'):
-            if self.options['wrap']:
-                text = all_whitespace_re.sub(' ', text)
-            else:
-                text = newline_whitespace_re.sub('\n', text)
-                text = whitespace_re.sub(' ', text)
-
-        # escape special characters if we're not inside a preformatted or code element
-        if not el.find_parent(['pre', 'code', 'kbd', 'samp']):
-            text = self.escape(text)
-
-        # remove leading whitespace at the start or just after a
-        # block-level element; remove traliing whitespace at the end
-        # or just before a block-level element.
-        if (should_remove_whitespace_outside(el.previous_sibling)
-                or (should_remove_whitespace_inside(el.parent)
-                    and not el.previous_sibling)):
-            text = text.lstrip()
-        if (should_remove_whitespace_outside(el.next_sibling)
-                or (should_remove_whitespace_inside(el.parent)
-                    and not el.next_sibling)):
-            text = text.rstrip()
-
+        """TODO: Implement this function"""
+        # If the text is inside pre, code, kbd, or samp, return as is
+        if el.find_parent(['pre', 'code', 'kbd', 'samp']):
+            return six.text_type(el)
+        text = six.text_type(el)
+        if self.options['strip']:
+            text = text.strip()
+        text = self.escape(text)
+        if self.options['wrap'] and self.options['wrap_width'] is not None:
+            text = fill(text, width=self.options['wrap_width'],
+                        break_long_words=False, break_on_hyphens=False)
         return text
 
     def __getattr__(self, attr):
