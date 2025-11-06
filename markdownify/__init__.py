@@ -222,15 +222,11 @@ class MarkdownConverter(object):
         raise AttributeError(attr)
 
     def should_convert_tag(self, tag):
-        tag = tag.lower()
-        strip = self.options['strip']
-        convert = self.options['convert']
-        if strip is not None:
-            return tag not in strip
-        elif convert is not None:
-            return tag in convert
-        else:
+        """TODO: Implement this function"""
+        convert = self.options.get('convert')
+        if convert is None:
             return True
+        return tag in convert
 
     def escape(self, text):
         if not text:
