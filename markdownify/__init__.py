@@ -365,7 +365,7 @@ class MarkdownConverter(object):
         if nested:
             # remove trailing newline if nested
             return '\n' + text.rstrip()
-        return '\n\n' + text + ('\n' if before_paragraph else '')
+        return text + '\n\n' + ('\n' if before_paragraph else '')
 
     convert_ul = convert_list
     convert_ol = convert_list
