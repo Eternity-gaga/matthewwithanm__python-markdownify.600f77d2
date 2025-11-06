@@ -66,7 +66,7 @@ def main(argv=sys.argv[1:]):
     parser.add_argument('--wrap-width', type=int, default=80)
 
     args = parser.parse_args(argv)
-    print(markdownify(**vars(args)))
+    print(markdownify(vars(args)))
 
 
 if __name__ == '__main__':
