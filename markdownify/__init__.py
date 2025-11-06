@@ -389,8 +389,6 @@ class MarkdownConverter(object):
         bullet = bullet + ' '
         text = (text or '').strip()
         text = self.indent(text, len(bullet))
-        if text:
-            text = bullet + text[len(bullet):]
         return '%s\n' % text
 
     def convert_p(self, el, text, convert_as_inline):
