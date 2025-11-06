@@ -405,7 +405,6 @@ class MarkdownConverter(object):
                 new_lines = []
                 for line in lines:
                     line = line.lstrip()
-                    line_no_trailing = line.rstrip()
                     trailing = line[len(line_no_trailing):]
                     line = fill(line,
                                 width=self.options['wrap_width'],
