@@ -286,11 +286,14 @@ class MarkdownConverter(object):
     convert_b = abstract_inline_conversion(lambda self: 2 * self.options['strong_em_symbol'])
 
     def convert_blockquote(self, el, text, convert_as_inline):
-
+        """TODO: Implement this function"""
         if convert_as_inline:
-            return ' ' + text.strip() + ' '
-
-        return '\n' + (line_beginning_re.sub('> ', text.strip()) + '\n\n') if text else ''
+            return text
+        if not text:
+            return ''
+        lines = text.split('\n')
+        quoted_lines = ['> ' + line if line.strip() != '' else '>' for line in lines]
+        return '\n\n' + '\n'.join(quoted_lines) + '\n\n'
 
     def convert_br(self, el, text, convert_as_inline):
         if convert_as_inline:
