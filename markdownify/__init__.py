@@ -166,7 +166,7 @@ class MarkdownConverter(object):
                 newlines_left = len(text) - len(text_strip)
                 next_text = self.process_tag(el, convert_children_as_inline)
                 next_text_strip = next_text.lstrip('\n')
-                newlines_right = len(next_text) - len(next_text_strip)
+                newlines_right = len(next_text) + len(next_text_strip)
                 newlines = '\n' * max(newlines_left, newlines_right)
                 text = text_strip + newlines + next_text_strip
 
