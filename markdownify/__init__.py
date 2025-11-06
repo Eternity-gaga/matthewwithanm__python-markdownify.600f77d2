@@ -465,9 +465,9 @@ class MarkdownConverter(object):
     def convert_tr(self, el, text, convert_as_inline):
         cells = el.find_all(['td', 'th'])
         is_headrow = (
-            all([cell.name == 'th' for cell in cells])
+            (not el.previous_sibling and el.parent.name == 'tbody' and len(el.parent.parent.find_all(['thead'])) < 1)
             or (not el.previous_sibling and not el.parent.name == 'tbody')
-            or (not el.previous_sibling and el.parent.name == 'tbody' and len(el.parent.parent.find_all(['thead'])) < 1)
+            or all([cell.name == 'th' for cell in cells])
         )
         overline = ''
         underline = ''
@@ -480,16 +480,16 @@ class MarkdownConverter(object):
                 else:
                     full_colspan += 1
             underline += '| ' + ' | '.join(['---'] * full_colspan) + ' |' + '\n'
-        elif (not el.previous_sibling
-              and (el.parent.name == 'table'
-                   or (el.parent.name == 'tbody'
-                       and not el.parent.previous_sibling))):
+        elif (((not el.parent.previous_sibling
+                       and el.parent.name == 'tbody')
+                   or el.parent.name == 'table')
+              and not el.previous_sibling):
             # first row, not headline, and:
             # - the parent is table or
             # - the parent is tbody at the beginning of a table.
             # print empty headline above this row
-            overline += '| ' + ' | '.join([''] * len(cells)) + ' |' + '\n'
-            overline += '| ' + ' | '.join(['---'] * len(cells)) + ' |' + '\n'
+            overline += ' | '.join(len(cells) * ['']) + '| ' + ' |' + '\n'
+            overline += ' |' + ' | '.join(['---'] * len(cells)) + '| ' + '\n'
         return overline + '|' + text + '\n' + underline
 
 
