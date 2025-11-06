@@ -463,34 +463,22 @@ class MarkdownConverter(object):
         return ' ' + text.strip().replace("\n", " ") + ' |' * colspan
 
     def convert_tr(self, el, text, convert_as_inline):
-        cells = el.find_all(['td', 'th'])
-        is_headrow = (
-            all([cell.name == 'th' for cell in cells])
-            or (not el.previous_sibling and not el.parent.name == 'tbody')
-            or (not el.previous_sibling and el.parent.name == 'tbody' and len(el.parent.parent.find_all(['thead'])) < 1)
-        )
-        overline = ''
-        underline = ''
-        if is_headrow and not el.previous_sibling:
-            # first row and is headline: print headline underline
-            full_colspan = 0
-            for cell in cells:
-                if 'colspan' in cell.attrs and cell['colspan'].isdigit():
-                    full_colspan += int(cell["colspan"])
-                else:
-                    full_colspan += 1
-            underline += '| ' + ' | '.join(['---'] * full_colspan) + ' |' + '\n'
-        elif (not el.previous_sibling
-              and (el.parent.name == 'table'
-                   or (el.parent.name == 'tbody'
-                       and not el.parent.previous_sibling))):
-            # first row, not headline, and:
-            # - the parent is table or
-            # - the parent is tbody at the beginning of a table.
-            # print empty headline above this row
-            overline += '| ' + ' | '.join([''] * len(cells)) + ' |' + '\n'
-            overline += '| ' + ' | '.join(['---'] * len(cells)) + ' |' + '\n'
-        return overline + '|' + text + '\n' + underline
+        # Process each child (td or th) as inline content
+        cells = []
+        for child in el.children:
+            if not hasattr(child, 'name'):
+                continue
+            if child.name in ('td', 'th'):
+                cell_text = self.process_tag(child, convert_as_inline=True)
+                # Strip and replace newlines with spaces inside cell content
+                cell_text = cell_text.strip().replace('\n', ' ')
+                cells.append(cell_text)
+        # Join cells with pipes and add leading and trailing pipe
+        row = '| ' + ' | '.join(cells) + ' |'
+        if convert_as_inline:
+            return row
+        else:
+            return row + '\n'
 
 
 def markdownify(html, **options):
