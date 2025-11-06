@@ -233,8 +233,6 @@ class MarkdownConverter(object):
             return True
 
     def escape(self, text):
-        if not text:
-            return ''
         if self.options['escape_misc']:
             text = re.sub(r'([\\&<`[>~=+|])', r'\\\1', text)
             # A sequence of one or more consecutive '-', preceded and
@@ -250,10 +248,6 @@ class MarkdownConverter(object):
             # confused with a list item.
             text = re.sub(r'((?:\s|^)[0-9]{1,9})([.)](?:\s|$))', r'\1\\\2',
                           text)
-        if self.options['escape_asterisks']:
-            text = text.replace('*', r'\*')
-        if self.options['escape_underscores']:
-            text = text.replace('_', r'\_')
         return text
 
     def indent(self, text, columns):
