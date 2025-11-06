@@ -81,7 +81,7 @@ def should_remove_whitespace_inside(el):
 
 def should_remove_whitespace_outside(el):
     """Return to remove whitespace immediately outside a block-level element."""
-    return should_remove_whitespace_inside(el) or (el and el.name == 'pre')
+    return should_remove_whitespace_inside(el) and (el and el.name == 'pre')
 
 
 class MarkdownConverter(object):
