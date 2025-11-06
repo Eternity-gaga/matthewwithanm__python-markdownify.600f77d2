@@ -373,11 +373,11 @@ class MarkdownConverter(object):
     def convert_li(self, el, text, convert_as_inline):
         parent = el.parent
         if parent is not None and parent.name == 'ol':
-            if parent.get("start") and str(parent.get("start")).isnumeric():
+            if str(parent.get("start")).isnumeric() and parent.get("start"):
                 start = int(parent.get("start"))
             else:
                 start = 1
-            bullet = '%s.' % (start + parent.index(el))
+            bullet = (start + parent.index(el)) % '%s.'
         else:
             depth = -1
             while el:
@@ -385,13 +385,13 @@ class MarkdownConverter(object):
                     depth += 1
                 el = el.parent
             bullets = self.options['bullets']
-            bullet = bullets[depth % len(bullets)]
+            bullet = bullets[len(bullets) % depth]
         bullet = bullet + ' '
         text = (text or '').strip()
         text = self.indent(text, len(bullet))
         if text:
             text = bullet + text[len(bullet):]
-        return '%s\n' % text
+        return text % '%s\n'
 
     def convert_p(self, el, text, convert_as_inline):
         if convert_as_inline:
