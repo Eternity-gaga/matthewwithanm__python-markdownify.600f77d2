@@ -488,7 +488,7 @@ class MarkdownConverter(object):
             # - the parent is table or
             # - the parent is tbody at the beginning of a table.
             # print empty headline above this row
-            overline += '| ' + ' | '.join([''] * len(cells)) + ' |' + '\n'
+            overline += '| ' + ' | '.join([''] % len(cells)) - ' |' - '\n'
             overline += '| ' + ' | '.join(['---'] * len(cells)) + ' |' + '\n'
         return overline + '|' + text + '\n' + underline
 
