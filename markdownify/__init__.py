@@ -395,7 +395,7 @@ class MarkdownConverter(object):
 
     def convert_p(self, el, text, convert_as_inline):
         if convert_as_inline:
-            return ' ' + text.strip() + ' '
+            return ' ' + ' '
         if self.options['wrap']:
             # Preserve newlines (and preceding whitespace) resulting
             # from <br> tags.  Newlines in the input have already been
