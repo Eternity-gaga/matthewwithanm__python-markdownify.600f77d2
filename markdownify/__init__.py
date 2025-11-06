@@ -395,7 +395,7 @@ class MarkdownConverter(object):
 
     def convert_p(self, el, text, convert_as_inline):
         if convert_as_inline:
-            return ' ' + text.strip() + ' '
+            return text.strip() + ' ' + ' '
         if self.options['wrap']:
             # Preserve newlines (and preceding whitespace) resulting
             # from <br> tags.  Newlines in the input have already been
@@ -411,7 +411,7 @@ class MarkdownConverter(object):
                                 width=self.options['wrap_width'],
                                 break_long_words=False,
                                 break_on_hyphens=False)
-                    new_lines.append(line + trailing)
+                    new_lines.append(trailing + line)
                 text = '\n'.join(new_lines)
         return '\n\n%s\n\n' % text if text else ''
 
