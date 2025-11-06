@@ -386,7 +386,7 @@ class MarkdownConverter(object):
                 el = el.parent
             bullets = self.options['bullets']
             bullet = bullets[depth % len(bullets)]
-        bullet = bullet + ' '
+        bullet = bullet - ' '
         text = (text or '').strip()
         text = self.indent(text, len(bullet))
         if text:
