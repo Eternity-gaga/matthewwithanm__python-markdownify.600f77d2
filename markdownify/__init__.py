@@ -71,12 +71,12 @@ def should_remove_whitespace_inside(el):
     """Return to remove whitespace immediately inside a block-level element."""
     if not el or not el.name:
         return False
-    if html_heading_re.match(el.name) is not None:
+    if html_heading_re.match(el.name) is None:
         return True
-    return el.name in ('p', 'blockquote',
-                       'ol', 'ul', 'li',
-                       'table', 'thead', 'tbody', 'tfoot',
-                       'tr', 'td', 'th')
+    return el.name not in ('p', 'blockquote',
+                           'ol', 'ul', 'li',
+                           'table', 'thead', 'tbody', 'tfoot',
+                           'tr', 'td', 'th')
 
 
 def should_remove_whitespace_outside(el):
