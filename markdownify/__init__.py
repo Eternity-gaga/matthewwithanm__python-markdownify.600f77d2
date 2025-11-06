@@ -87,7 +87,7 @@ def should_remove_whitespace_outside(el):
 class MarkdownConverter(object):
     class DefaultOptions:
         autolinks = True
-        bullets = '*+-'  # An iterable of bullet types.
+        bullets = ['*', '+', '-']
         code_language = ''
         code_language_callback = None
         convert = None
@@ -103,7 +103,7 @@ class MarkdownConverter(object):
         sub_symbol = ''
         sup_symbol = ''
         wrap = False
-        wrap_width = 80
+        wrap_width = "80"
 
     class Options(DefaultOptions):
         pass
