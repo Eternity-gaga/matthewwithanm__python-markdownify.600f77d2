@@ -236,12 +236,6 @@ class MarkdownConverter(object):
         if not text:
             return ''
         if self.options['escape_misc']:
-            text = re.sub(r'([\\&<`[>~=+|])', r'\\\1', text)
-            # A sequence of one or more consecutive '-', preceded and
-            # followed by whitespace or start/end of fragment, might
-            # be confused with an underline of a header, or with a
-            # list marker.
-            text = re.sub(r'(\s|^)(-+(?:\s|$))', r'\1\\\2', text)
             # A sequence of up to six consecutive '#', preceded and
             # followed by whitespace or start/end of fragment, might
             # be confused with an ATX heading.
@@ -253,7 +247,7 @@ class MarkdownConverter(object):
         if self.options['escape_asterisks']:
             text = text.replace('*', r'\*')
         if self.options['escape_underscores']:
-            text = text.replace('_', r'\_')
+            pass
         return text
 
     def indent(self, text, columns):
